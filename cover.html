@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body class="cover-body">
+
+<div class="cover-box">
+
+<h1 class="title">💖 Hey Poopoo...</h1>
+
+<p class="subtitle">Pompu made something special for you ✨</p>
+
+<p class="question">Do you want to enter the Friendship Galaxy?</p>
+
+<div class="btns">
+
+<button id="yesBtn" onclick="openYes()">OPEN ✨</button>
+<button id="noBtn" onclick="openNo()">NO 😤</button>
+
+</div>
+
+<p id="reaction"></p>
+
+</div>
+
+<script>
+// 💖 open messages list
+let noMessages = [
+"😤 no?? excuse me Poopoo… try again 😌💖",
+"🥺 Pompu is emotionally fragile pls say YES",
+"😤 NO again?? okay now this is personal",
+"💔 my heart just did a backflip… choose wisely",
+"😌 fine… but I will still wait for you 💖"
+];
+
+let noIndex = 0;
+
+// 🌸 OPEN BUTTON
+function openYes(){
+document.body.style.opacity = "0";
+setTimeout(() => {
+window.location.href = "intro.html";
+}, 600);
+}
+
+// 😤 NO BUTTON
+function openNo(){
+document.getElementById("reaction").innerText = noMessages[noIndex];
+
+// cycle messages
+noIndex++;
+if(noIndex >= noMessages.length){
+noIndex = 0;
+}
+
+// move button randomly
+const btn = document.getElementById("noBtn");
+btn.style.position = "absolute";
+btn.style.top = Math.random() * 70 + "%";
+btn.style.left = Math.random() * 70 + "%";
+}
+</script>
+
+</body>
+</html>
